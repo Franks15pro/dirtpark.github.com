@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Skarbonka Dirt Park</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #78350f 0%, #92400e 40%, #854d0e 100%);
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 16px;
+    }
+
+    /* HEADER */
+    header { text-align: center; margin-bottom: 32px; }
+    header h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      color: #fbbf24;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      margin-bottom: 8px;
+    }
+    header p { color: #fde68a; font-size: 1.1rem; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+    .tag { background: rgba(120, 53, 15, 0.5); padding: 4px 12px; border-radius: 16px; font-size: 14px; }
+
+    /* PIGGY BANK */
+    .piggy-container {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      margin: 0 auto 32px;
+    }
+    .piggy-container svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+    .piggy-percent {
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16a34a;
+      color: white;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    /* CARD */
+    .card {
+      background: rgba(69, 26, 3, 0.6);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      backdrop-filter: blur(8px);
+    }
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #facc15;
+    }
+
+    /* PROGRESS BAR */
+    .progress-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #fcd34d; }
+    .progress-track {
+      height: 36px;
+      background: #451a03;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #22c55e, #10b981, #22c55e);
+      transition: width 1s ease-out;
+    }
+    .progress-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: bold;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    .progress-remaining { margin-top: 12px; text-align: center; color: #fde68a; }
+    .progress-remaining strong { color: #facc15; }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: rgba(69, 26, 3, 0.6);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid rgba(217, 119, 6, 0.3);
+    }
+    .stat-value { font-size: 1.8rem; font-weight: 800; }
+    .stat-label { color: #fcd34d; font-size: 13px; }
+
+    /* GOALS */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .goal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(120, 53, 15, 0.3);
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid rgba(120, 53, 15, 0.3);
+    }
+    .goal-icon { font-size: 2rem; }
+    .goal-title { font-weight: bold; color: #fef3c7; margin-bottom: 4px; }
+    .goal-desc { color: #d97706; font-size: 13px; margin-bottom: 4px; }
+    .goal-cost { color: #22c55e; font-weight: bold; font-size: 14px; }
+
+    /* INFO BOX */
+    .info-box {
+      background: rgba(69, 26, 3, 0.6);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      text-align: center;
+    }
+    .info-box p {
+      color: #fcd34d;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .info-box .closed-badge {
+      display: inline-block;
+      background: #dc2626;
+      color: white;
+      padding: 8px 24px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    /* FOOTER */
+    footer { text-align: center; padding-bottom: 32px; }
+    footer p:first-child { color: #d97706; font-size: 14px; }
+    footer p:last-child { color: #78350f; font-size: 12px; margin-top: 8px; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(120, 53, 15, 0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb { background: rgba(217, 119, 6, 0.5); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <h1> Skarbonka Dirt Park</h1>
+      
+    <!-- PIGGY BANK -->
+    <div class="piggy-container" id="piggyContainer">
+      <svg viewBox="0 0 200 200">
+        <defs>
+          <clipPath id="piggyClip">
+            <ellipse cx="100" cy="120" rx="67" ry="52" />
+          </clipPath>
+        </defs>
+        <!-- Body -->
+        <ellipse cx="100" cy="120" rx="70" ry="55" fill="#f59e0b" stroke="#d97706" stroke-width="3" />
+        <!-- Fill level -->
+        <rect id="piggyFill" x="30" y="175" width="140" height="0" fill="#22c55e" opacity="0.4" clip-path="url(#piggyClip)" />
+        <!-- Head -->
+        <ellipse cx="155" cy="105" rx="30" ry="25" fill="#fbbf24" stroke="#d97706" stroke-width="3" />
+        <!-- Snout -->
+        <ellipse cx="178" cy="110" rx="12" ry="9" fill="#fcd34d" stroke="#d97706" stroke-width="2" />
+        <circle cx="174" cy="108" r="2" fill="#92400e" />
+        <circle cx="182" cy="108" r="2" fill="#92400e" />
+        <!-- Eye -->
+        <circle cx="155" cy="98" r="5" fill="white" />
+        <circle cx="157" cy="97" r="3" fill="#1e293b" />
+        <circle cx="158" cy="96" r="1" fill="white" />
+        <!-- Ear -->
+        <ellipse cx="145" cy="82" rx="10" ry="14" fill="#f59e0b" stroke="#d97706" stroke-width="2" transform="rotate(-15 145 82)" />
+        <ellipse cx="145" cy="84" rx="6" ry="9" fill="#fbbf24" transform="rotate(-15 145 84)" />
+        <!-- Slot -->
+        <rect x="85" y="62" width="30" height="5" rx="2" fill="#92400e" stroke="#78350f" stroke-width="1" />
+        <!-- Legs -->
+        <rect x="50" y="165" width="14" height="20" rx="5" fill="#f59e0b" stroke="#d97706" stroke-width="2" />
+        <rect x="80" y="168" width="14" height="20" rx="5" fill="#f59e0b" stroke="#d97706" stroke-width="2" />
+        <rect x="110" y="168" width="14" height="20" rx="5" fill="#f59e0b" stroke="#d97706" stroke-width="2" />
+        <rect x="135" y="165" width="14" height="20" rx="5" fill="#f59e0b" stroke="#d97706" stroke-width="2" />
+        <!-- Tail -->
+        <path d="M 30 110 Q 15 100 20 115 Q 25 130 18 120" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" />
+        <!-- Helmet -->
+        <path d="M 135 80 Q 140 55 165 60 Q 185 65 185 85" fill="#3b82f6" stroke="#1e40af" stroke-width="2" />
+        <path d="M 140 78 Q 145 62 165 65 Q 180 68 182 83" fill="#60a5fa" />
+        <!-- Dirt splashes -->
+        <circle cx="60" cy="150" r="4" fill="#92400e" opacity="0.6" />
+        <circle cx="130" cy="155" r="3" fill="#92400e" opacity="0.5" />
+        <circle cx="90" cy="160" r="5" fill="#92400e" opacity="0.4" />
+      </svg>
+      <div class="piggy-percent" id="piggyPercent">16%</div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="card">
+      <div class="progress-header">
+        <span>Zebrano</span>
+        <span>Cel: 150 zł</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 15%"></div>
+        <span class="progress-text" id="progressText">25 zł</span>
+      </div>
+      <div class="progress-remaining">
+        Brakuje jeszcze <strong>125 zł</strong> do celu!
+      </div>
+    </div>
+
+       <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" style="color: #22c55e">25 zł</div>
+        <div class="stat-label">Zebrano</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="color: #facc15">150 zł</div>
+        <div class="stat-label">Cel</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="color: #f97316">16%</div>
+        <div class="stat-label">Postęp</div>
+      </div>
+    </div>
+
+    <!-- GOALS -->
+    <div class="card">
+      <h2> Na co zbieramy?</h2>
+      <div class="goals-grid">
+        <div class="goal-item">
+          <span class="goal-icon">🏗️</span>
+          <div>
+            <div class="goal-title">Budowa hopek</div>
+            <div class="goal-desc">Dirt jumpy z gliny</div>
+            <div class="goal-cost">50 zł</div>
+          </div>
+        </div>
+        <div class="goal-item">
+          <span class="goal-icon">🛤️</span>
+          <div>
+            <div class="goal-title">Pump Track</div>
+            <div class="goal-desc">Tor do pompowania</div>
+            <div class="goal-cost">40 zł</div>
+          </div>
+        </div>
+        <div class="goal-item">
+          <span class="goal-icon">🪵</span>
+          <div>
+            <div class="goal-title">Elementy drewniane</div>
+            <div class="goal-desc">Drop-iny, rampy</div>
+            <div class="goal-cost">30 zł</div>
+          </div>
+        </div>
+        <div class="goal-item">
+          <span class="goal-icon">🔧</span>
+          <div>
+            <div class="goal-title">Narzędzia i materiały</div>
+            <div class="goal-desc">Łopaty, glina, drewno</div>
+            <div class="goal-cost">30 zł</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p> Razem zbudujemy najlepszy dirt park! </p>
+      <p>Skarbonka Dirt Park © 2025 | Ride, Build, Repeat</p>
+    </footer>
+
+  </div>
+
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+
+  <script>
+    // Set piggy fill level (16.7%)
+    var pct = 16.7;
+    var fillHeight = pct * 1.07;
+    var fillY = 175 - fillHeight;
+    var piggyFill = document.getElementById("piggyFill");
+    piggyFill.setAttribute("y", fillY);
+    piggyFill.setAttribute("height", fillHeight);
+  </script>
+
+</body>
+</html>
